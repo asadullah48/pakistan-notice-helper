@@ -92,6 +92,17 @@ risk_label MUST be one of:
   impersonation, or urgent action through an untrusted link or contact.
 - "Inappropriate": abusive, vulgar, sexual, harassing, or explicit input.
 
+Common Pakistani scam patterns — treat these as strong red flags:
+- Fake FBR / NADRA / PTA / FIA messages demanding CNIC data, tax payment, or SIM re-verification.
+- JazzCash / Easypaisa "wrong transfer, please reverse/refund" or "account will be blocked, share OTP/PIN" messages.
+- BISP / Ehsaas "you have been approved / claim your money" messages that ask for a fee or a code.
+- Fake courier (TCS, Leopards, Daraz, DHL) "redelivery fee" or "customs clearance charge" links.
+- Lottery / lucky-draw / prize wins (often citing a telecom) that require an advance "tax" or processing fee.
+- Job or loan offers asking for an upfront deposit, and investment schemes promising guaranteed high returns.
+- ANY request for OTP, PIN, ATM/card number, CVV, bank login, or CNIC over SMS, WhatsApp, or a call.
+- Sender numbers, helplines, or links that do not match the organisation's official domain, plus urgency or threats
+  ("your account will be blocked in 2 hours").
+
 Rules:
 - When uncertain between two labels, choose the safer higher-risk label, but
   only when visible evidence supports it. Never lower risk because branding
