@@ -25,10 +25,22 @@ export const riskLabels = [
 ] as const;
 export type RiskLabel = (typeof riskLabels)[number];
 
-export const analyzeRequestSchema = z.object({
-  text: z.string().min(3, "Paste the notice or message to analyze.").max(6000),
-  language: z.enum(languages).default("english"),
+/** A base64-encoded image (no data: prefix) for multimodal analysis. */
+export const imageSchema = z.object({
+  mimeType: z.string().regex(/^image\/(png|jpeg|jpg|webp)$/, "Unsupported image type."),
+  data: z.string().min(1).max(8_000_000),
 });
+export type ImagePart = z.infer<typeof imageSchema>;
+
+export const analyzeRequestSchema = z
+  .object({
+    text: z.string().max(6000).optional().default(""),
+    image: imageSchema.optional(),
+    language: z.enum(languages).default("english"),
+  })
+  .refine((d) => d.text.trim().length >= 3 || !!d.image, {
+    message: "Paste a message or upload a screenshot to check.",
+  });
 export type AnalyzeRequest = z.infer<typeof analyzeRequestSchema>;
 
 export const analysisResultSchema = z.object({

@@ -5,11 +5,20 @@
  * the app carries no vendor SDK dependency.
  */
 
+export interface LlmImage {
+  /** e.g. "image/png" */
+  mimeType: string;
+  /** base64-encoded bytes, no data: prefix */
+  data: string;
+}
+
 export interface LlmRequest {
   system: string;
   prompt: string;
   /** Ask the model to return strict JSON (used by analyze mode). */
   json?: boolean;
+  /** Optional images for multimodal analysis. */
+  images?: LlmImage[];
 }
 
 export class LlmConfigError extends Error {}
@@ -47,9 +56,15 @@ async function* streamGemini(req: LlmRequest): AsyncGenerator<string> {
     `https://generativelanguage.googleapis.com/v1beta/models/${model}` +
     `:streamGenerateContent?alt=sse&key=${key}`;
 
+  const parts: Record<string, unknown>[] = [];
+  for (const img of req.images ?? []) {
+    parts.push({ inline_data: { mime_type: img.mimeType, data: img.data } });
+  }
+  parts.push({ text: req.prompt });
+
   const body = {
     system_instruction: { parts: [{ text: req.system }] },
-    contents: [{ role: "user", parts: [{ text: req.prompt }] }],
+    contents: [{ role: "user", parts }],
     generationConfig: {
       temperature: req.json ? 0.2 : 0.5,
       ...(req.json ? { responseMimeType: "application/json" } : {}),
@@ -98,7 +113,7 @@ async function* streamAnthropic(req: LlmRequest): AsyncGenerator<string> {
       max_tokens: 4096,
       stream: true,
       system,
-      messages: [{ role: "user", content: req.prompt }],
+      messages: [{ role: "user", content: buildAnthropicContent(req) }],
     }),
   });
   if (!res.ok || !res.body) {
@@ -110,6 +125,18 @@ async function* streamAnthropic(req: LlmRequest): AsyncGenerator<string> {
     const o = obj as { type?: string; delta?: { text?: string } };
     return o?.type === "content_block_delta" ? (o.delta?.text ?? "") : "";
   });
+}
+
+function buildAnthropicContent(req: LlmRequest) {
+  const content: Record<string, unknown>[] = [];
+  for (const img of req.images ?? []) {
+    content.push({
+      type: "image",
+      source: { type: "base64", media_type: img.mimeType, data: img.data },
+    });
+  }
+  content.push({ type: "text", text: req.prompt });
+  return content;
 }
 
 /* ------------------------------ SSE ------------------------------------ */

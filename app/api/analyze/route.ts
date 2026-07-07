@@ -30,7 +30,12 @@ export async function POST(req: NextRequest) {
   try {
     // One repair retry if the first response is not valid schema-conforming JSON.
     for (let attempt = 0; attempt < 2; attempt++) {
-      const raw = await generateText({ system, prompt, json: true });
+      const raw = await generateText({
+        system,
+        prompt,
+        json: true,
+        images: parsed.data.image ? [parsed.data.image] : undefined,
+      });
       try {
         const result = analysisResultSchema.parse(extractJson(raw));
         return Response.json(result);
