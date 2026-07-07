@@ -42,7 +42,7 @@ export async function generateText(req: LlmRequest): Promise<string> {
 async function* streamGemini(req: LlmRequest): AsyncGenerator<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new LlmConfigError("GEMINI_API_KEY is not set.");
-  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
   const url =
     `https://generativelanguage.googleapis.com/v1beta/models/${model}` +
     `:streamGenerateContent?alt=sse&key=${key}`;
