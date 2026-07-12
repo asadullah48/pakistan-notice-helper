@@ -49,6 +49,7 @@ export async function POST(req: NextRequest) {
       }
     }
   } catch (err) {
+    console.error("[analyze] upstream failure:", err);
     if (err instanceof LlmConfigError) {
       return Response.json(
         { error: `${err.message} See .env.example.` },

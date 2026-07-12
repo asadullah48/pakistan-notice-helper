@@ -23,6 +23,9 @@ yarn-error.log*
 .env
 .env*.local
 
+# test artifacts
+.playwright-mcp/
+
 # vercel
 .vercel
 

@@ -278,13 +278,51 @@ footer.foot { text-align: center; padding: 2.5rem 1.5rem; color: var(--ink-soft)
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ------------------------------- Polish ---------------------------------- */
+
+/* Interactive feedback — nothing here moves without a reason to. */
+.cta-primary, .cta-ghost {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.cta-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.55); }
+.cta-ghost:hover { transform: translateY(-2px); background: rgba(251, 250, 245, 0.1); }
+
+.ex-card { transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+.ex-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -22px rgba(5, 46, 21, 0.5); }
+
+.tab, .lang-toggle button, .actions button, .dropzone { transition: all 0.15s ease; }
+button.primary { transition: background 0.15s ease, transform 0.1s ease; }
+button.primary:active:not(:disabled) { transform: translateY(1px); }
+
+/* Hero sheet: reserve space so the seal reads as a stamp, not a collision. */
+.hero .sheet { min-height: 296px; }
+.hero .sheet .doc-body { padding-bottom: 2.4rem; }
+
+/* One restrained entrance — the page settles in, then holds still. */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-copy > * { animation: riseIn 0.5s ease backwards; }
+.hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.18s; }
+.hero .sheet { animation: riseIn 0.6s ease 0.1s backwards; }
+
 @media (max-width: 780px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero { padding-bottom: 4.5rem; }
   .ex-grid { grid-template-columns: 1fr; }
   .row { flex-direction: column; }
 }
+@media (max-width: 560px) {
+  .nav { padding: 0.75rem 1rem; }
+  .status { display: none; }
+  .brand-name { font-size: 0.98rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .spin { animation: none; }
+  .hero-copy > *, .hero .sheet { animation: none; }
+  .cta-primary:hover, .cta-ghost:hover, .ex-card:hover { transform: none; }
 }
