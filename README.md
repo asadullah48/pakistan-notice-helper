@@ -1,5 +1,7 @@
 # 🇵🇰 Pakistan Notice Helper
 
+![Agentic AI](https://img.shields.io/badge/Agentic-AI-blue)
+
 A bilingual (Urdu–English) web app that helps Pakistanis draft official notices
 and spot scams — styled after an official stamp-paper document.
 
@@ -95,3 +97,37 @@ This tool provides templates and heuristic scam checks. It is **not legal
 advice** and **not official verification**. Consult a qualified lawyer for legal
 matters, and verify messages through official channels before paying or sharing
 personal information.
+
+## 🧭 Agentic AI Alignment
+
+- **Autonomy** — the Check flow is a single-step judgment today (one model
+  call returns a validated risk assessment via `lib/schema.ts`'s Zod
+  schema), not a multi-step agent loop. The natural extension is a
+  verification *agent* that, given a suspicious notice, autonomously
+  cross-checks claims (e.g. searching for the cited government scheme or
+  organization) before returning a verdict — see Roadmap.
+- **Resilience** — `lib/llm.ts` is provider-agnostic by design (Gemini
+  default, Claude via one env var, raw REST/SSE — no vendor lock-in), and
+  every response is validated against a strict Zod schema
+  (`lib/schema.ts`) before it reaches the UI, so a malformed model
+  response fails loudly instead of rendering garbage risk advice.
+- **Adaptivity** — `lib/prompts.ts` centralizes the Pakistan-specific scam
+  patterns (fake OTP, Ehsaas/BISP, prize draw, utility disconnection, FBR
+  penalty, job fee) the checker screens against; adding a newly-observed
+  scam pattern is a prompt change, not a code change.
+
+## 📈 Roadmap
+
+- [ ] Cross-check cited entities (banks, government schemes) against a
+      real lookup instead of judgment from the model's training data alone
+- [ ] Persist and learn from user-reported false positives/negatives
+- [ ] Add automated tests around `lib/schema.ts` validation and
+      `lib/prompts.ts` scam-pattern coverage
+- [ ] CI (lint + build) on push
+
+## 👨‍💻 Author
+
+Built by **Asadullah Shafique**
+
+🔗 Explore my portfolio showcasing Agentic AI projects and real-world
+applications: [asadullahshafique-devunity.vercel.app](https://asadullahshafique-devunity.vercel.app)
